@@ -57,7 +57,7 @@ jobs:
           rm -f /tmp/devnet-wallet.pem
 
       - name: Upload Deploy Artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: deploy-outputs-${{ github.event.inputs.network }}
           path: |
