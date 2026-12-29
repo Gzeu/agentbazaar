@@ -36,7 +36,7 @@
     "uuid": "^9.0.1"
   },
   "devDependencies": {
-    "@nestjs/cli": "^10.3.2",
+    "@nestjs/cli": "^12.1.0",
     "@nestjs/testing": "^10.3.0",
     "@types/express": "^5.0.6",
     "@types/jest": "^30.0.0",
