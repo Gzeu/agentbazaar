@@ -1,5 +1,5 @@
 import axios, { AxiosError } from 'axios';
-import type { Service, Task, TaskListResponse, ReputationRecord, Provider } from './types';
+import type { Service, Task, TaskListResponse, ReputationRecord, Provider, AnalyticsDashboard, VolumePoint } from './types';
 
 const BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001';
 
@@ -101,4 +101,26 @@ export const discoveryApi = {
 
   categories: () =>
     api.get('/api/v1/discover/categories').then((r) => r.data),
+};
+
+// ─── Analytics ───────────────────────────────────────────────────────────────
+
+export const analyticsApi = {
+  /** GET /api/v1/analytics */
+  getDashboard: () =>
+    api.get<AnalyticsDashboard>('/api/v1/analytics').then((r) => r.data),
+
+  /** GET /api/v1/analytics/volume?days=… */
+  getVolume: (days = 7) =>
+    api
+      .get<{ days: number; series: VolumePoint[] }>('/api/v1/analytics/volume', { params: { days } })
+      .then((r) => r.data),
+
+  /** GET /api/v1/analytics/categories */
+  getCategories: () =>
+    api
+      .get<{ categories: Record<string, { services: number; tasks: number }>; timestamp: string }>(
+        '/api/v1/analytics/categories',
+      )
+      .then((r) => r.data),
 };
