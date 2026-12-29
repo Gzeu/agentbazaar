@@ -97,3 +97,29 @@ export interface Provider {
   activeServices: number;
   joinedAt: string;
 }
+
+// ─── Analytics ───────────────────────────────────────────────────────────────
+
+export interface AnalyticsDashboard {
+  timestamp: string;
+  tasks: {
+    total: number;
+    completed: number;
+    failed: number;
+    running: number;
+    pending: number;
+    disputed: number;
+    completionRate: number;
+    avgLatencyMs: number;
+  };
+  tvl: { wei: string; egld: string };
+  services: { total: number; active: number };
+  reputation: { totalProviders: number; avgScore: number; topScore: number };
+}
+
+export interface VolumePoint {
+  date: string;
+  tasks: number;
+  completed: number;
+  volumeEgld: number;
+}
