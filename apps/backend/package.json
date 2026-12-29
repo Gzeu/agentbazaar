@@ -23,7 +23,7 @@
     "@nestjs/jwt": "^11.0.2",
     "@nestjs/platform-express": "^10.4.22",
     "@nestjs/platform-fastify": "^10.3.0",
-    "@nestjs/platform-socket.io": "^10.3.0",
+    "@nestjs/platform-socket.io": "^12.7.6",
     "@nestjs/schedule": "^4.0.0",
     "@nestjs/swagger": "^7.3.0",
     "@nestjs/websockets": "^10.3.0",
