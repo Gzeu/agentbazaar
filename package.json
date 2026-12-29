@@ -8,6 +8,10 @@
     "packages/*"
   ],
   "overrides": {
+    "@agentbazaar/frontend": {
+      "react": "18.3.1",
+      "react-dom": "18.3.1"
+    },
     "@multiversx/sdk-core": "13.16.0"
   },
   "packageManager": "npm@10.9.0",
